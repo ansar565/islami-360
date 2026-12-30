@@ -1,0 +1,214 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", "Times New Roman", serif;
+  --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-night-900: #04140f;
+  --color-night-800: #06231a;
+  --color-night-700: #0a3428;
+  --color-gold-200: #f7e6ab;
+  --color-gold-400: #e8c368;
+  --color-gold-600: #b98b2f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #04140f;
+  color: #eaf5ef;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: #e8c368;
+  color: #04140f;
+}
+
+/* ---------- decorative backdrop ---------- */
+.bg-mosque {
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 88% 8%, rgba(232, 195, 104, 0.14), transparent 62%),
+    radial-gradient(700px 700px at 50% 110%, rgba(13, 148, 136, 0.18), transparent 60%),
+    linear-gradient(160deg, #04140f 0%, #062a1e 45%, #04161a 100%);
+}
+
+.pattern-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e8c368' stroke-opacity='0.13' stroke-width='1.1'%3E%3Cpath d='M40 2 L78 40 L40 78 L2 40 Z'/%3E%3Cpath d='M40 14 L66 40 L40 66 L14 40 Z'/%3E%3Cpath d='M40 26 L54 40 L40 54 L26 40 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.pattern-dots {
+  background-image: radial-gradient(rgba(232, 195, 104, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.glass {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(232, 195, 104, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fdf3d0 0%, #e8c368 55%, #b98b2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.arch {
+  border-radius: 999px 999px 26px 26px / 340px 340px 26px 26px;
+}
+
+/* ---------- animations ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+.animate-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 195, 104, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 18px rgba(232, 195, 104, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 195, 104, 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulseRing 2.4s ease-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  60% {
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.animate-pop {
+  animation: popIn 0.32s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: riseIn 0.5s ease-out both;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-7px);
+  }
+  40%,
+  60% {
+    transform: translateX(7px);
+  }
+}
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-80px, -80px, 0);
+  }
+}
+.animate-drift {
+  animation: drift 40s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(253, 243, 208, 0.35) 45%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.6s linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+.confetti-piece {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall 2.6s linear forwards;
+}
+
+/* scrollbars */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(232, 195, 104, 0.25);
+  border-radius: 99px;
+}
